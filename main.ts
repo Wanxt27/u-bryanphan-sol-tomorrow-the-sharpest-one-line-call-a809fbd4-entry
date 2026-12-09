@@ -31,6 +31,17 @@ function main(): void {
   if (SENTENCE.includes("\n")) {
     fail("sentence must be a single line");
   }
+  // A complete call needs all three parts: an exact level, the day, and
+  // the catalyst. Check each is present before anything is written.
+  for (const [part, label] of [
+    ["$", "price level"],
+    ["tomorrow (10 Dec)", "day"],
+    ["outflows", "catalyst"],
+  ] as const) {
+    if (!SENTENCE.includes(part)) {
+      fail(`sentence is missing its ${label} (${part})`);
+    }
+  }
 
   const payload = SENTENCE + "\n";
 
