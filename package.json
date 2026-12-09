@@ -1,0 +1,1 @@
+{"description":"make.fun entry: SOL Tomorrow — one exact SOL/USD price call for tomorrow plus its single catalyst","engines":{"node":">=22"},"license":"MIT","name":"u-bryanphan-sol-tomorrow-the-sharpest-one-line-call-a809fbd4-entry","scripts":{"start":"node main.ts"},"type":"module","version":"1.0.0"}
