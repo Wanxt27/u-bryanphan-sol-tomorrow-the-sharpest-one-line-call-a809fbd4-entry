@@ -54,12 +54,14 @@ function main(): void {
 
   writeFileSync(outFile, payload, "utf8");
 
-  // Verify the written bytes by reading them back.
-  const written = readFileSync(outFile, "utf8");
-  if (written !== payload) {
+  // Verify the written bytes by reading them back, comparing raw bytes
+  // so a UTF-8 encoding slip is caught too.
+  const written = readFileSync(outFile);
+  if (!written.equals(Buffer.from(payload, "utf8"))) {
     fail("read-back mismatch: entry.txt does not hold the intended sentence");
   }
-  if (!written.endsWith("\n") || written.endsWith("\n\n")) {
+  const text = written.toString("utf8");
+  if (!text.endsWith("\n") || text.endsWith("\n\n")) {
     fail("entry.txt must end with exactly one trailing newline");
   }
 
